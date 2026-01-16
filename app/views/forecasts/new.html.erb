@@ -1,0 +1,18 @@
+<div class="weather-container">
+  <h1>Weather Forecast</h1>
+  
+  <% flash.each do |key, message| %>
+    <div class="flash <%= key %>"><%= message %></div>
+  <% end %>
+
+  <div class="card">
+    <%= form_with url: forecast_path, method: :get, local: true, class: "weather-form" do |form| %>
+      <div class="form-group">
+        <%= form.label :address, "Enter Address or Zip Code" %>
+        <%= form.text_field :address, placeholder: "1600 Amphitheatre Parkway, Mountain View, CA", class: "form-control", required: true %>
+      </div>
+      
+      <%= form.submit "Get Weather", class: "btn-primary" %>
+    <% end %>
+  </div>
+</div>

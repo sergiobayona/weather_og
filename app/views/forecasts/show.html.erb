@@ -1,0 +1,39 @@
+<div class="weather-container">
+  <%= link_to "&larr; Back to Search".html_safe, root_path, class: "back-link" %>
+
+  <div class="card result-card">
+    <div class="header-row">
+      <h1><%= @forecast.current_temp %>&deg;</h1>
+      <div class="meta">
+        <h2><%= @address %></h2>
+        <% if @forecast.cached %>
+          <span class="badge cached" title="Retrieved from cache">Cached</span>
+        <% else %>
+          <span class="badge live" title="Live data">Live</span>
+        <% end %>
+      </div>
+    </div>
+
+    <div class="high-low">
+      <span>H: <%= @forecast.high_temp %>&deg;</span>
+      <span>L: <%= @forecast.low_temp %>&deg;</span>
+    </div>
+
+    <% if @forecast.extended_forecast.any? %>
+      <div class="extended-forecast">
+        <h3>Extended Forecast</h3>
+        <div class="forecast-grid">
+          <% @forecast.extended_forecast.each do |day| %>
+            <div class="forecast-day">
+              <div class="date"><%= day[:date] %></div>
+              <div class="temp-range">
+                <span class="high"><%= day[:high] %>&deg;</span>
+                <span class="low"><%= day[:low] %>&deg;</span>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>
